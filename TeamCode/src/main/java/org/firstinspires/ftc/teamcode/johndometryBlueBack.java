@@ -35,7 +35,7 @@ import com.pedropathing.ivy.Command;
 
 /* README:
  * The coordinates are according to the bottom left corner of the robot.
- * This starts at the coordinates (125.5, 125.5) with a heading of 90 (away from audience)
+ * This starts at the coordinates (101.5, 125.5) with a heading of 90 (away from audience)
  * Starts directly on the far side of the field from the audience next to the loading zone
  */
 
@@ -48,15 +48,31 @@ public class johndometryBlueBack extends LinearOpMode {
     // 1. COORDINATES: X is forward/backward, Y is left/right
     private final Pose startPose = pfac.of(101.5, 125.5, 90);
     private final Pose backwardsIntermediate1 = pfac.of(101.5, 36, 90);
+    private final Pose backwardsIntermediate2 = pfac.of(87.5, 16, 90);
     private final Pose shootingPose = pfac.of(73.5, 6, 90);
 
     private final Pose strafeRightIntermediate = pfac.of(101.5, 24, 90);
     private final Pose parkingPose = pfac.of(125.5, 36, 90);
 
+    private Path eh1() {
+
+        return line(startPose, backwardsIntermediate1).constant(startPose);
+    }
+
+    private Path eh2() {
+
+        return line(backwardsIntermediate1, backwardsIntermediate2).constant(startPose);
+    }
+
+    private Path eh3() {
+
+        return line(backwardsIntermediate2, shootingPose).constant(startPose);
+    }
+
     // 2. PATH METHODS: Defining each single movement step cleanly
     private Path driveToShooting() {
 
-        return through(startPose, backwardsIntermediate1, shootingPose).linear(startPose, shootingPose);
+        return path(eh1(), eh2(), eh3());
     }
 
     private Path toPark() {

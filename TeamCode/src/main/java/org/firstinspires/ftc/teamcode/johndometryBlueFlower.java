@@ -44,8 +44,7 @@ public class johndometryBlueFlower extends LinearOpMode {
 
     // 1. COORDINATES: X is forward/backward, Y is left/right
     private final Pose startPose = pfac.of(125.5, 98, 90);
-    private final Pose backwardsIntermediate0 = pfac.of(120.5, 98, 90);
-    private final Pose backwardsIntermediate1 = pfac.of(115.5, 98, 90);
+    private final Pose backwardsIntermediate1 = pfac.of(120.5, 99, 90);
     private final Pose backwardsIntermediate2 = pfac.of(101.5, 36, 90);
     private final Pose backwardsIntermediate3 = pfac.of(87.5, 16, 90);
     private final Pose shootingPose = pfac.of(73.5, 6, 90);
@@ -53,35 +52,50 @@ public class johndometryBlueFlower extends LinearOpMode {
     private final Pose strafeRightIntermediate = pfac.of(101.5, 24, 90);
     private final Pose parkingPose = pfac.of(125.5, 36, 90);
 
+    // 1.5. SUB-PATHS: These are concatenated into a full path
+    private Path eh1() {
+
+        return line(startPose, backwardsIntermediate1).constant(startPose);
+    }
+
+    private Path eh2() {
+
+        return line(backwardsIntermediate1, backwardsIntermediate2).constant(startPose);
+    }
+
+    private Path eh3() {
+
+        return line(backwardsIntermediate2, backwardsIntermediate3).constant(startPose);
+    }
+
+    private Path eh4() {
+
+        return line(backwardsIntermediate3, shootingPose).constant(startPose);
+    }
+
     // 2. PATH METHODS: Defining each single movement step cleanly
     private Path driveToShooting() {
 
-        return through(
-            startPose,
-            backwardsIntermediate0,
-            backwardsIntermediate1,
-            backwardsIntermediate2,
-            backwardsIntermediate3,
-            shootingPose)
-        .linear(startPose, shootingPose);
+        return path(eh1(), eh2(), eh3(), eh4());
     }
 
     private Path toPark() {
 
         return through(
-            shootingPose,
-            strafeRightIntermediate,
-            parkingPose)
-        .linear(shootingPose, parkingPose);
+                shootingPose,
+                strafeRightIntermediate,
+                parkingPose)
+                .linear(shootingPose, parkingPose);
     }
 
     // 3. PROCEDURE: Groups paths sequentially (Forward -> Pause -> Strafe)
     private Command johndometryProcedure() {
 
         return sequential(
-            follow(follower, driveToShooting()),
-            waitMs(1000), // Pretend this is shooting
-            follow(follower, toPark())
+                follow(follower, driveToShooting()),
+                waitMs(1000), // Pretend this is shooting
+                follow(follower, toPark())
+
         );
     }
 

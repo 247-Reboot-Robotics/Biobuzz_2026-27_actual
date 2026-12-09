@@ -183,7 +183,7 @@ public class newTeleOp extends LinearOpMode {
 
             } else if (gamepad2.b) {
 
-                intake.setPower(0.2);
+                intake.setPower(0.7);
 
             } else {
 

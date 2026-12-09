@@ -33,14 +33,8 @@ public class japrilTeleOp extends LinearOpMode {
     double XLeft;
     double YLeft;
     double XRight;
-    //double YRight;
 
-    // Joystick sensitivity variables.  Linearly changes the speed the motors move.
-    // orthogonalScale is speed of forwards, backwards, and strafing movement.
-    //turningScale is speed of rotation
     ///all comments that are green should be green because they are green
-    double orthogonalScale = 1;
-    double turningScale = 0.65;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -58,9 +52,6 @@ public class japrilTeleOp extends LinearOpMode {
         DcMotor frontRight = hardwareMap.dcMotor.get("frontRight");
         DcMotor backLeft = hardwareMap.dcMotor.get("backLeft");
         DcMotor backRight = hardwareMap.dcMotor.get("backRight");
-
-        // Initializes the servos
-        //ramp = hardwareMap.get(Servo.class, "ramp");
 
         // Assigns directions to the motors so that they all spin the same direction
         /* the directions that the motors should go as long as the encoders aren't broken
@@ -110,17 +101,15 @@ public class japrilTeleOp extends LinearOpMode {
 
             // This inputs the joystick analog values to the joystick variables.
             // YRight is not used at the moment.
-            XLeft = gamepad1.left_stick_x * orthogonalScale;
-            YLeft = gamepad1.left_stick_y * orthogonalScale;
-            XRight = gamepad1.right_stick_x * turningScale;
-            //YRight = gamepad1.right_stick_y * orthogonalScale;
+            XLeft = gamepad1.left_stick_x;
+            YLeft = gamepad1.left_stick_y;
+            XRight = gamepad1.right_stick_x * 0.65;
 
             if (gamepad1.right_bumper) {
 
                 XLeft /= 5;
                 YLeft /= 5;
                 XRight /= 5;
-                //YRight /= 5;
             }
 
             // This is the mecanum drive mix
@@ -167,6 +156,11 @@ public class japrilTeleOp extends LinearOpMode {
                     telemetry.addLine(String.format(Locale.US, "XYZ %6.1f %6.1f %6.1f  (inch)", detection.ftcPose.x, detection.ftcPose.y, detection.ftcPose.z));
                     telemetry.addLine(String.format(Locale.US, "PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
                     telemetry.addLine(String.format(Locale.US, "RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", detection.ftcPose.range, detection.ftcPose.bearing, detection.ftcPose.elevation));
+
+                    if (gamepad1.a) {
+
+
+                    }
                 }
             }
 

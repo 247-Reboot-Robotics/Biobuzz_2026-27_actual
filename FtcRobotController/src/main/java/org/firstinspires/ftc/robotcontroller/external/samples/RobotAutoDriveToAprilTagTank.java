@@ -201,12 +201,14 @@ public class RobotAutoDriveToAprilTagTank extends LinearOpMode
 
             // Tell the driver what we see, and what to do.
             if (targetFound) {
+                
                 telemetry.addData("\n>","HOLD Left-Bumper to Drive to Target\n");
                 telemetry.addData("Found", "ID %d (%s)", targetID, targetName);
                 telemetry.addData("Range",  "%5.1f inches", targetRange);
                 telemetry.addData("Bearing","%3.0f degrees", targetBearing);
                 telemetry.addData("Yaw","%3.0f degrees", targetYaw);
             } else {
+
                 telemetry.addData("\n>","Drive using joysticks to find valid target\n");
             }
 

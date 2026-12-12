@@ -14,10 +14,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Locale;
-
-import android.util.Size;
 
 import com.pedropathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -46,23 +43,50 @@ public class johndometryBlueMid extends LinearOpMode {
     private final PoseFactory pfac = PoseFactory.degrees();
 
     // 1. COORDINATES: X is forward/backward, Y is left/right
-    private final Pose startPose = pfac.of(125.5, 48, 90);
-    private final Pose strafeLeftIntermediate = pfac.of(113.5, 32, 90);
-    private final Pose strafeLeftIntermediate2 = pfac.of(89.5, 24, 90);
-    private final Pose shootingPose = pfac.of(73.5, 6, 90);
+    private final Pose startPose = pfac.of(141.5, 64, 270);
+    /*private final Pose strafeLeftIntermediate = pfac.of(113.5, 32, 270);
+    private final Pose strafeLeftIntermediate2 = pfac.of(89.5, 24, 90);*/
+    private final Pose strafeLeftIntermediate1 = pfac.of(117.5, 64, 270);
+    private final Pose strafeLeftIntermediate2 = pfac.of(117.5, 135.5, 270);
+    private final Pose shootingPose = pfac.of(89.5, 135.5, 270);
 
-    private final Pose strafeRightIntermediate = pfac.of(101.5, 24, 90);
-    private final Pose parkingPose = pfac.of(125.5, 36, 90);
+    private final Pose strafeRightIntermediate = pfac.of(117.5, 135.5, 270);
+    private final Pose parkingPose = pfac.of(141.5, 52, 270);
+
+    private Path eh1() {
+
+        return line(startPose, strafeLeftIntermediate1).constant(startPose);
+    }
+
+    private Path eh2() {
+
+        return line(strafeLeftIntermediate1, strafeLeftIntermediate2).constant(startPose);
+    }
+
+    private Path eh3() {
+
+        return line(strafeLeftIntermediate2, shootingPose).constant(startPose);
+    }
+
+    private Path fih1() {
+
+        return line(shootingPose, strafeRightIntermediate).constant(startPose);
+    }
+
+    private Path fih2() {
+
+        return line(strafeRightIntermediate, parkingPose).constant(startPose);
+    }
 
     // 2. PATH METHODS: Defining each single movement step cleanly
     private Path driveToShooting() {
 
-        return through(startPose, strafeLeftIntermediate, strafeLeftIntermediate2, shootingPose).linear(strafeLeftIntermediate, shootingPose);
+        return path(eh1(), eh2(), eh3());
     }
 
     private Path toPark() {
 
-        return through(shootingPose, strafeRightIntermediate, parkingPose).linear(shootingPose, parkingPose);
+        return path(fih1(), fih2());
     }
 
     // 3. PROCEDURE: Groups paths sequentially (Forward -> Pause -> Strafe)

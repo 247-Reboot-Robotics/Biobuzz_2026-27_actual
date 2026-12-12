@@ -17,8 +17,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Locale;
 
-import android.util.Size;
-
 import com.pedropathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import com.pedropathing.api.PoseFactory;
@@ -46,38 +44,31 @@ public class johndometryBlueBack extends LinearOpMode {
     private final PoseFactory pfac = PoseFactory.degrees();
 
     // 1. COORDINATES: X is forward/backward, Y is left/right
-    private final Pose startPose = pfac.of(101.5, 125.5, 90);
-    private final Pose backwardsIntermediate1 = pfac.of(101.5, 36, 90);
-    private final Pose backwardsIntermediate2 = pfac.of(87.5, 16, 90);
-    private final Pose shootingPose = pfac.of(73.5, 6, 90);
+    private final Pose startPose = pfac.of(117.5, 141.5, 270);
+    private final Pose shootingPose = pfac.of(89.5, 135.5, 270);
 
-    private final Pose strafeRightIntermediate = pfac.of(101.5, 24, 90);
-    private final Pose parkingPose = pfac.of(125.5, 36, 90);
+    private final Pose strafeRightIntermediate = pfac.of(117.5, 135.5, 270);
+    private final Pose parkingPose = pfac.of(141.5, 52, 270);
 
-    private Path eh1() {
+    private Path fih1() {
 
-        return line(startPose, backwardsIntermediate1).constant(startPose);
+        return line(shootingPose, strafeRightIntermediate).constant(startPose);
     }
 
-    private Path eh2() {
+    private Path fih2() {
 
-        return line(backwardsIntermediate1, backwardsIntermediate2).constant(startPose);
-    }
-
-    private Path eh3() {
-
-        return line(backwardsIntermediate2, shootingPose).constant(startPose);
+        return line(strafeRightIntermediate, parkingPose).constant(startPose);
     }
 
     // 2. PATH METHODS: Defining each single movement step cleanly
     private Path driveToShooting() {
 
-        return path(eh1(), eh2(), eh3());
+        return line(startPose, shootingPose).constant(startPose);
     }
 
     private Path toPark() {
 
-        return through(shootingPose, strafeRightIntermediate, parkingPose).linear(shootingPose, parkingPose);
+        return path(fih1(), fih2());
     }
 
     // 3. PROCEDURE: Groups paths sequentially (Forward -> Pause -> Strafe)

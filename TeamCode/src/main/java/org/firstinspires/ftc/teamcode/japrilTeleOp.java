@@ -112,19 +112,6 @@ public class japrilTeleOp extends LinearOpMode {
                 XRight /= 5;
             }
 
-            // This is the mecanum drive mix
-            // This layout of results in the ability to strafe, as well as forwards and turning.
-            FL += YLeft - XLeft - XRight;
-            FR += YLeft + XLeft + XRight;
-            BL += YLeft + XLeft - XRight;
-            BR += YLeft - XLeft + XRight;
-
-            //Set Motor Speeds
-            frontLeft.setPower(FL);
-            frontRight.setPower(FR);
-            backLeft.setPower(BL);
-            backRight.setPower(BR);
-
             List<AprilTagDetection> ATDs = april.getDetections();
             telemetry.addData("# AprilTags Detected", ATDs.size());
 
@@ -161,9 +148,15 @@ public class japrilTeleOp extends LinearOpMode {
 
                         telemetry.addLine("\nRED SCORING FAOUND");
 
-                    } else if (gamepad1.b && isUp("RED SCORING", clusterDet) && isFacing(clusterDet)) {
+                    } else if (gamepad1.b && isUp("RED SCORING", clusterDet) && isFacing("RED SCORING", clusterDet)) {
 
                         telemetry.addLine("\nRED SCORING FAOCING");
+
+                    } else if (gamepad1.x && !isFacing("RED SCORING", clusterDet)) {
+
+                        XLeft = 0;
+                        YLeft = 0;
+                        XRight = (clusterDet.ftcPose.bearing >= 0.0) ? 0.2 : -0.2;
                     }
                 }
             }
@@ -175,6 +168,19 @@ public class japrilTeleOp extends LinearOpMode {
 
             telemetry.update();
         }
+
+        // This is the mecanum drive mix
+        // This layout of results in the ability to strafe, as well as forwards and turning.
+        FL += YLeft - XLeft - XRight;
+        FR += YLeft + XLeft + XRight;
+        BL += YLeft + XLeft - XRight;
+        BR += YLeft - XLeft + XRight;
+
+        //Set Motor Speeds
+        frontLeft.setPower(FL);
+        frontRight.setPower(FR);
+        backLeft.setPower(BL);
+        backRight.setPower(BR);
 
         vision.close();
     }
@@ -190,11 +196,12 @@ public class japrilTeleOp extends LinearOpMode {
     // Target range: 60
     // Target bearing: 0
 
-    private boolean isFacing(AprilTagClusterDetection wantedCluster) {
+    private boolean isFacing(String wanted, AprilTagClusterDetection wantedCluster) {
 
         return (
             inRange(wantedCluster.ftcPose.range, 57.0, 63.0)
             && inRange(wantedCluster.ftcPose.bearing, -2.0, 8.0)
+            && wantedCluster.metadata.name.equals(wanted)
         );
     }
 

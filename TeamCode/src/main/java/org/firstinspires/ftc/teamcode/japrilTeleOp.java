@@ -160,6 +160,10 @@ public class japrilTeleOp extends LinearOpMode {
                     if (gamepad1.a && isUp("RED SCORING", clusterDet)) {
 
                         telemetry.addLine("\nRED SCORING FAOUND");
+
+                    } else if (gamepad1.b && isUp("RED SCORING", clusterDet) && isFacing("RED SCORING", clusterDet)) {
+
+                        telemetry.addLine("\nRED SCORING FAOCING");
                     }
                 }
             }
@@ -179,7 +183,23 @@ public class japrilTeleOp extends LinearOpMode {
 
         return (
             wantedCluster.metadata.name.equals(wanted)
-            && Math.abs(wantedCluster.ftcPose.roll) <= 90.0
-        ) ? true : false;
+            && inRange(wantedCluster.ftcPose.roll, -90.0, 90.0)
+        );
+    }
+
+    // Target range: 60
+    // Target bearing: 0
+
+    private boolean isFacing(String wanted, AprilTagClusterDetection wantedCluster) {
+
+        return (
+            inRange(wantedCluster.ftcPose.range, 59.0, 61.0)
+            && inRange(wantedCluster.ftcPose.bearing, -2.0, 2.0)
+        );
+    }
+
+    private boolean inRange(double test, double targetMin, double targetMax) {
+
+        return (test <= targetMax && test >= targetMin);
     }
 }

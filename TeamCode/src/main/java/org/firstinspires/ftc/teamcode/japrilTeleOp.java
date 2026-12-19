@@ -157,9 +157,9 @@ public class japrilTeleOp extends LinearOpMode {
                     telemetry.addLine(String.format(Locale.US, "PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
                     telemetry.addLine(String.format(Locale.US, "RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", detection.ftcPose.range, detection.ftcPose.bearing, detection.ftcPose.elevation));
 
-                    if (gamepad1.a) {
+                    if (gamepad1.a && isUp("RED SCORING", clusterDet)) {
 
-
+                        telemetry.addLine("\nRED SCORING FAOUND");
                     }
                 }
             }
@@ -173,5 +173,13 @@ public class japrilTeleOp extends LinearOpMode {
         }
 
         vision.close();
+    }
+
+    private boolean isUp(String wanted, AprilTagClusterDetection wantedCluster) {
+
+        return (
+            wantedCluster.metadata.name.equals(wanted)
+            && Math.abs(wantedCluster.ftcPose.roll) <= 90.0
+        ) ? true : false;
     }
 }

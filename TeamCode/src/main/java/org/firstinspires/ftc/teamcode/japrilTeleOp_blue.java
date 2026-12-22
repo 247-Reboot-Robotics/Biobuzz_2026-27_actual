@@ -2,9 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import android.util.Size;
 
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraCompatibilityManager;
@@ -19,7 +18,7 @@ import java.util.List;
 import java.util.Locale;
 
 @TeleOp
-public class japrilTeleOp extends LinearOpMode {
+public class japrilTeleOp_blue extends LinearOpMode {
 
     // Driving motor speed variables
     double FL;
@@ -105,7 +104,7 @@ public class japrilTeleOp extends LinearOpMode {
             YLeft = gamepad1.left_stick_y;
             XRight = gamepad1.right_stick_x * 0.65;
 
-            if (gamepad1.right_bumper) {
+            if (gamepad1.right_trigger >= 0.1) {
 
                 XLeft /= 5;
                 YLeft /= 5;
@@ -144,25 +143,35 @@ public class japrilTeleOp extends LinearOpMode {
                     telemetry.addLine(String.format(Locale.US, "PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
                     telemetry.addLine(String.format(Locale.US, "RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", detection.ftcPose.range, detection.ftcPose.bearing, detection.ftcPose.elevation));
 
-                    if (gamepad1.a && isUp("RED SCORING", clusterDet)) {
+                    if (gamepad1.y) {
 
-                        telemetry.addLine("\nRED SCORING FAOUND");
+                        if (!isFacing("BLUE SCORING", clusterDet)) {
 
-                    } else if (gamepad1.b && isUp("RED SCORING", clusterDet) && isFacing("RED SCORING", clusterDet)) {
+                            XLeft = 0;
+                            YLeft = 0;
+                            XRight = (clusterDet.ftcPose.bearing >= 0.0) ? -0.2 : 0.2;
 
-                        telemetry.addLine("\nRED SCORING FAOCING");
+                        } else if (!isDistance("BLUE SCORING", clusterDet)) {
 
-                    } else if (gamepad1.x && !isFacing("RED SCORING", clusterDet)) {
+                            XLeft = 0;
+                            YLeft = (clusterDet.ftcPose.range >= 60.0) ? -0.2 : 0.2;
+                            XRight = 0;
+                        }
 
-                        XLeft = 0;
-                        YLeft = 0;
-                        XRight = (clusterDet.ftcPose.bearing >= 0.0) ? -0.2 : 0.2;
+                    } else if (gamepad1.a) {
 
-                    } else if (gamepad1.y && !isDistance("RED SCORING", clusterDet)) {
+                        if (!isFacing("BLUE AUDIENCE", clusterDet)) {
 
-                        XLeft = 0;
-                        YLeft = (clusterDet.ftcPose.range >= 60.0) ? -0.2 : 0.2;
-                        XRight = 0;
+                            XLeft = 0;
+                            YLeft = 0;
+                            XRight = (clusterDet.ftcPose.bearing >= 0.0) ? -0.2 : 0.2;
+
+                        } else if (!isDistance("BLUE AUDIENCE", clusterDet)) {
+
+                            XLeft = 0;
+                            YLeft = (clusterDet.ftcPose.range >= 60.0) ? -0.2 : 0.2;
+                            XRight = 0;
+                        }
                     }
                 }
             }

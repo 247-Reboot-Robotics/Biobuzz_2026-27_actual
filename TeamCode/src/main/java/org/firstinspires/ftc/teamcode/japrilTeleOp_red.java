@@ -101,7 +101,6 @@ public class japrilTeleOp_red extends LinearOpMode {
 
             // This inputs the joystick analog values to the joystick variables.
             // YRight is not used at the moment.
-	    // XRight is multiplied by 0.65 so that turning is more accurate
             XLeft = gamepad1.left_stick_x;
             YLeft = gamepad1.left_stick_y;
             XRight = gamepad1.right_stick_x * 0.65;
@@ -125,33 +124,10 @@ public class japrilTeleOp_red extends LinearOpMode {
 
                     if (singleDet.metadata != null) {
 
-                        telemetry.addLine(String.format(
-			    Locale.US,
-			    "\n==== (ID %d) %s",
-			    singleDet.id,
-			    singleDet.metadata.name
-			));
-                        telemetry.addLine(String.format(
-			    Locale.US,
-			    "XYZ %6.1f %6.1f %6.1f  (inch)",
-			    detection.ftcPose.x,
-			    detection.ftcPose.y,
-			    detection.ftcPose.z
-			));
-                        telemetry.addLine(String.format(
-			    Locale.US,
-			    "PRY %6.1f %6.1f %6.1f  (deg)",
-			    detection.ftcPose.pitch,
-			    detection.ftcPose.roll,
-			    detection.ftcPose.yaw
-			));
-                        telemetry.addLine(String.format(
-			    Locale.US,
-			    "RBE %6.1f %6.1f %6.1f  (inch, deg, deg)",
-			    detection.ftcPose.range, 
-			    detection.ftcPose.bearing,
-			    detection.ftcPose.elevation
-			));
+                        telemetry.addLine(String.format(Locale.US, "\n==== (ID %d) %s", singleDet.id, singleDet.metadata.name));
+                        telemetry.addLine(String.format(Locale.US, "XYZ %6.1f %6.1f %6.1f  (inch)", detection.ftcPose.x, detection.ftcPose.y, detection.ftcPose.z));
+                        telemetry.addLine(String.format(Locale.US, "PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
+                        telemetry.addLine(String.format(Locale.US,"RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", detection.ftcPose.range, detection.ftcPose.bearing, detection.ftcPose.elevation));
 
                     } else {
 
@@ -162,36 +138,11 @@ public class japrilTeleOp_red extends LinearOpMode {
                 } else {
 
                     AprilTagClusterDetection clusterDet = (AprilTagClusterDetection) detection;
-                    telemetry.addLine(String.format(
-		        Locale.US,
-			"\n==== Tag Cluster (%s)",
-			clusterDet.metadata.name
-		    ));
-                    telemetry.addLine(String.format(
-		        Locale.US,
-			"Percent tags found: %d",
-			clusterDet.percentClusterFound
-		    ));
-                    telemetry.addLine(String.format(
-			Locale.US,
-			"XYZ %6.1f %6.1f %6.1f  (inch)",
-			detection.ftcPose.x, detection.ftcPose.y,
-			detection.ftcPose.z
-		    ));
-                    telemetry.addLine(String.format(
-			Locale.US,
-			"PRY %6.1f %6.1f %6.1f  (deg)",
-			detection.ftcPose.pitch,
-			detection.ftcPose.roll,
-			detection.ftcPose.yaw
-		    ));
-                    telemetry.addLine(String.format(
-			Locale.US,
-			"RBE %6.1f %6.1f %6.1f  (inch, deg, deg)",
-			detection.ftcPose.range,
-			detection.ftcPose.bearing,
-			detection.ftcPose.elevation
-		    ));
+                    telemetry.addLine(String.format(Locale.US, "\n==== Tag Cluster (%s)", clusterDet.metadata.name));
+                    telemetry.addLine(String.format(Locale.US, "Percent tags found: %d", clusterDet.percentClusterFound));
+                    telemetry.addLine(String.format(Locale.US, "XYZ %6.1f %6.1f %6.1f  (inch)", detection.ftcPose.x, detection.ftcPose.y, detection.ftcPose.z));
+                    telemetry.addLine(String.format(Locale.US, "PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
+                    telemetry.addLine(String.format(Locale.US, "RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", detection.ftcPose.range, detection.ftcPose.bearing, detection.ftcPose.elevation));
 
                     if (gamepad1.y) {
 
